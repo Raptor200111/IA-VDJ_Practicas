@@ -43,7 +43,6 @@ public class CameraPOV : MonoBehaviour
         pitch = Mathf.Clamp(pitch, pitchMin, pitchMax);
         transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
 
-        // WASD en plano XZ (W = delante según yaw de la cámara, sin subir/bajar)
         float forward = 0f;
         if (Keyboard.current.wKey.isPressed)
             forward += 1f;
@@ -63,7 +62,6 @@ public class CameraPOV : MonoBehaviour
         if (rightXZ.sqrMagnitude > 0.0001f)
             rightXZ.Normalize();
 
-        // Espacio / Shift: vertical mundo
         float vertical = 0f;
         if (Keyboard.current.spaceKey.isPressed)
             vertical += 1f;

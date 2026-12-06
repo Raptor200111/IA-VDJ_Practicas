@@ -8,11 +8,6 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// Builds an in-place walk cycle on the Knight metarig, plus an Animator Controller and a prefab.
-/// The FBX already contains the Blender metarig and skin weights; this only authors the clip.
-/// Run it again from Tools/Build Knight Walk.
-/// </summary>
 public static class KnightWalkBuilder
 {
     const string ModelPath = "Assets/Fantasy_Heroes_Free/FBX/Characters/Knight.fbx";
@@ -483,8 +478,6 @@ public static class KnightWalkBuilder
             if (Head != null)
                 ApplyWorldDelta(Head, Quaternion.Inverse(Quaternion.AngleAxis(-sin * HipYaw, Vector3.up)));
 
-            // Positive swing currently takes the foot backward, so the left leg uses -sin
-            // to step forward on the first half of the cycle, opposite the right arm.
             PoseLeg(ThighL, ShinL, FootL, ToeL, kneeAxisL, footAxisL, -sin, lift);
             PoseLeg(ThighR, ShinR, FootR, ToeR, kneeAxisR, footAxisR, sin, liftOpposite);
             PlantLowerFoot(upLocal);
